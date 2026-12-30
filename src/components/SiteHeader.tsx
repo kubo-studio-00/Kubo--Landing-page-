@@ -2,18 +2,9 @@ import { useRef, useState } from 'react'
 import { BrandMark } from './BrandMark'
 import { ButtonLink } from './Button'
 import type { AuthLinks } from '../config/navigation'
+import { sectionLinks } from '../config/navigation'
 
-interface SectionItem {
-  label: string
-  href?: string
-}
-
-const sections: SectionItem[] = [
-  { label: 'Beneficios', href: '#beneficios' },
-  { label: 'Para familias', href: '#familias' },
-  { label: 'Cómo funciona' },
-  { label: 'Aprender' },
-]
+const sections = [sectionLinks.benefits, sectionLinks.family, sectionLinks.steps, sectionLinks.learn]
 
 export function SiteHeader({ login, register }: AuthLinks) {
   const [open, setOpen] = useState(false)
@@ -53,16 +44,12 @@ export function SiteHeader({ login, register }: AuthLinks) {
           <ul className="section-links">
             {sections.map(({ label, href }) => (
               <li key={label}>
-                {href ? (
-                  <a href={href} onClick={(event) => {
-                    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-                      document.getElementById(href.slice(1))?.focus({ preventScroll: true })
-                      setOpen(false)
-                    }
-                  }}>{label}</a>
-                ) : (
-                  <span className="pending-section">{label}<span className="sr-only"> (próximamente)</span></span>
-                )}
+                <a href={href} onClick={(event) => {
+                  if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                    document.getElementById(href.slice(1))?.focus({ preventScroll: true })
+                    setOpen(false)
+                  }
+                }}>{label}</a>
               </li>
             ))}
           </ul>

@@ -85,10 +85,6 @@
     text-underline-offset: .25em;
   }
 
-  .pending-section {
-    color: var(--color-muted);
-  }
-
   .pending-access {
     display: grid;
     font-size: .875rem;

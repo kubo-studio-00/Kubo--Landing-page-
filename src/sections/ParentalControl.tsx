@@ -3,7 +3,7 @@ import { SectionHeading } from '../components/product/SectionHeading'
 
 export function ParentalControl() {
   return (
-    <section id="control-parental" className="product-section parental-section" aria-labelledby="control-parental-title">
+    <section id="control-parental" tabIndex={-1} className="product-section parental-section" aria-labelledby="control-parental-title">
       <div className="marketing-shell product-split">
         <div>
           <SectionHeading id="control-parental-title" eyebrow="Libertad con tranquilidad" title="Crecer también es aprender a decidir.">

@@ -1,6 +1,6 @@
 # Kubo · Landing pública
 
-Aplicación independiente para la landing de Kubo, billetera educativa y simulada. KUBO-LP-003 suma beneficios, un conversor ficticio, las perspectivas de estudiante y tutor, y una vista ilustrativa de control parental debajo del hero.
+Aplicación independiente para la landing de Kubo, billetera educativa y simulada. KUBO-LP-004 completa el recorrido con una conversación educativa ilustrativa, los pasos para empezar, un CTA final y el pie institucional.
 
 ## Desarrollo
 
@@ -44,6 +44,8 @@ Los colores y las fuentes provienen de la identidad del frontend de Kubo. La lan
 `src/styles/marketing.css` amplía los fundamentos con papel cálido y tinta profunda para el hero, violeta y lavanda para el área visual, y un ancho editorial máximo de 88 rem. El área visual usa geometría CSS provisional, pendiente de recibir el recurso conceptual original. Las evidencias de auditoría se guardan localmente bajo `evidence/`, fuera del build.
 
 `src/config/exchangeRates.ts` fija las tasas ficticias en una referencia común en ARS y `src/domain/currency.ts` contiene la conversión pura. La entrada acepta coma o punto decimal, hasta dos decimales y un máximo de 1.000.000. El intercambio conserva el importe y cambia las monedas de origen y destino. Las visualizaciones de familia y control parental usan ejemplos de `src/config/productDemo.ts`. Las superficies de producto y sus estilos viven en `src/styles/product.css`.
+
+La demostración educativa usa preguntas y respuestas predefinidas en `src/config/educationalTopics.ts`. El menú y el pie comparten las anclas declaradas en `src/config/navigation.ts`.
 
 ## Vercel
 

@@ -4,7 +4,7 @@ import { currencies, currencyNames } from '../config/exchangeRates'
 
 export function MulticurrencyExperience() {
   return (
-    <section id="multidivisa" className="product-section exchange-section" aria-labelledby="multidivisa-title">
+    <section id="multidivisa" tabIndex={-1} className="product-section exchange-section" aria-labelledby="multidivisa-title">
       <div className="marketing-shell product-split">
         <div>
           <SectionHeading id="multidivisa-title" eyebrow="Explorá sin límites" title="Tres monedas. Más posibilidades.">

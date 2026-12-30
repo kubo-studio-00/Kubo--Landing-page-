@@ -5,7 +5,7 @@ import { App } from './App'
 it('renderiza las cuatro secciones en orden y con encabezados identificables', () => {
   render(<App />)
   const main = screen.getByRole('main')
-  expect(within(main).getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
+  expect(within(main).getAllByRole('heading', { level: 2 }).slice(0, 4).map((heading) => heading.textContent)).toEqual([
     'Mucho más que una billetera.',
     'Tres monedas. Más posibilidades.',
     'Dos perspectivas. Un mismo futuro.',

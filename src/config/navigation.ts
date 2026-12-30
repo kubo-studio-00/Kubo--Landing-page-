@@ -1,3 +1,12 @@
+export const sectionLinks = {
+  benefits: { label: 'Beneficios', href: '#beneficios' },
+  currencies: { label: 'Multidivisa', href: '#multidivisa' },
+  family: { label: 'Para familias', href: '#familias' },
+  parental: { label: 'Control parental', href: '#control-parental' },
+  learn: { label: 'Aprender', href: '#aprender' },
+  steps: { label: 'Cómo funciona', href: '#como-funciona' },
+} as const
+
 function parsePublicUrl(value?: string): string | null {
   const candidate = value?.trim()
   if (!candidate || !/^https:\/\/[^/\\?#\s]+/i.test(candidate) || /[\\\s]/.test(candidate)) {
