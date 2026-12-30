@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --color-paper: #fff;
+  --color-canvas: #f8f7fb;
+  --color-ink: #211a32;
+  --color-muted: #625973;
+  --color-line: #eae5f0;
+  --color-soft: #f0eafa;
+  --color-accent: #602bb0;
+  --color-accent-fill: #6330ae;
+  --color-accent-fill-hover: #502490;
+  --color-lime: #d5ffa9;
+  --spacing: 0.25rem;
+  --spacing-gutter: 1.25rem;
+  --spacing-gutter-wide: 2rem;
+  --radius-control: 0.75rem;
+  --radius-panel: 1.5rem;
+  --container-content: 72rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-control border px-4 py-2 text-sm font-bold;
+  }
+
+  .button--primary {
+    @apply border-transparent bg-accent-fill text-paper;
+  }
+
+  .button--primary:hover:not(:disabled) {
+    @apply bg-accent-fill-hover;
+  }
+
+  .button--secondary {
+    @apply border-accent bg-paper text-accent;
+  }
+
+  .button--secondary:hover:not(:disabled) {
+    @apply bg-soft;
+  }
+
+  .button:disabled {
+    @apply cursor-not-allowed border-line bg-soft text-muted;
+  }
+}
