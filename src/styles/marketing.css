@@ -209,8 +209,7 @@
     margin-top: 1.75rem;
   }
 
-  .hero-cta,
-  .hero-disclosure summary {
+  .hero-cta {
     min-height: 3.125rem;
     gap: .75rem;
     padding-inline: 1.125rem;
@@ -229,41 +228,6 @@
   .hero-note {
     color: var(--color-muted);
     font-size: .8125rem;
-  }
-
-  .hero-disclosure summary {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius-control);
-    color: var(--color-accent);
-    font-size: .875rem;
-    font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .hero-disclosure summary::-webkit-details-marker { display: none; }
-
-  .hero-disclosure summary:hover,
-  .hero-disclosure[open] summary { background: var(--color-soft); }
-
-  .hero-disclosure summary span {
-    width: .42rem;
-    height: .42rem;
-    border: solid currentColor;
-    border-width: 0 1.5px 1.5px 0;
-    transform: translateY(-2px) rotate(45deg);
-  }
-
-  .hero-disclosure[open] summary span { transform: translateY(2px) rotate(225deg); }
-
-  .hero-disclosure p {
-    max-width: 39ch;
-    margin-top: .75rem;
-    color: var(--color-muted);
-    font-size: .875rem;
-    line-height: 1.55;
   }
 
   .hero-note {
@@ -444,7 +408,6 @@
     .hero-art { animation: none; }
 
     .hero-cta,
-    .hero-disclosure summary,
     .section-links a,
     .login-link,
     .menu-toggle,

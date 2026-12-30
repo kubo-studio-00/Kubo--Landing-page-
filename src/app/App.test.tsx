@@ -35,17 +35,21 @@ it('muestra el hero en main con un solo H1, aclaración y salto al contenido', (
   expect(screen.queryByText('Fundamentos de Kubo')).not.toBeInTheDocument()
 })
 
-it('presenta las secciones futuras y los accesos ausentes como texto', () => {
+it('enlaza solo las secciones disponibles y presenta las pendientes como texto', () => {
   render(<App />)
   const nav = within(screen.getByRole('navigation', { name: 'Navegación principal' }))
-  for (const label of ['Beneficios', 'Para familias', 'Cómo funciona', 'Aprender']) {
+  for (const label of ['Cómo funciona', 'Aprender']) {
     expect(nav.getByText(label)).toHaveTextContent('(próximamente)')
   }
   expect(nav.getAllByText('No disponible')).toHaveLength(2)
-  expect(nav.queryByRole('link')).not.toBeInTheDocument()
+  expect(nav.getByRole('link', { name: 'Beneficios' })).toHaveAttribute('href', '#beneficios')
+  expect(nav.getByRole('link', { name: 'Para familias' })).toHaveAttribute('href', '#familias')
+  expect(nav.getAllByRole('link')).toHaveLength(2)
   expect(nav.queryByRole('button')).not.toBeInTheDocument()
   expect(screen.getByText('Registro aún no disponible')).toBeVisible()
-  expect(document.querySelectorAll('a[href]')).toHaveLength(1)
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    expect(document.getElementById(link.getAttribute('href')!.slice(1))).not.toBeNull()
+  }
 })
 
 it('configura cada enlace independientemente y descarta destinos inválidos', () => {
@@ -54,7 +58,7 @@ it('configura cada enlace independientemente y descarta destinos inválidos', ()
   render(<App />)
   const nav = within(screen.getByRole('navigation'))
   expect(nav.getByRole('link', { name: 'Iniciar sesión' })).toHaveAttribute('href', 'https://example.com/')
-  expect(nav.getAllByRole('link')).toHaveLength(1)
+  expect(nav.getAllByRole('link')).toHaveLength(3)
   expect(screen.getByText('Registro aún no disponible')).toBeVisible()
 })
 
@@ -67,14 +71,10 @@ it('comparte el destino configurado entre el hero y la navegación', () => {
   expect(screen.queryByText('Registro aún no disponible')).not.toBeInTheDocument()
 })
 
-it('ofrece detalles de Kubo con un control nativo sin destino inventado', () => {
+it('enlaza Conocé Kubo con la sección de beneficios', () => {
   render(<App />)
-  const summary = screen.getByText('Conocé Kubo')
-  const details = summary.closest('details')
-  expect(details).not.toHaveAttribute('open')
-  fireEvent.click(summary)
-  expect(details).toHaveAttribute('open')
-  expect(within(screen.getByRole('main')).getByText(/acompañamiento de sus familias y tutores/)).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Conocé Kubo' })).toHaveAttribute('href', '#beneficios')
+  expect(screen.getByRole('region', { name: 'Mucho más que una billetera.' })).toHaveAttribute('id', 'beneficios')
 })
 
 it('abre y cierra el menú, y Escape devuelve el foco al activador', () => {
@@ -98,4 +98,9 @@ it('abre y cierra el menú, y Escape devuelve el foco al activador', () => {
   fireEvent.click(menu)
   fireEvent.click(menu)
   expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+  fireEvent.click(menu)
+  fireEvent.click(within(nav).getByRole('link', { name: 'Para familias' }))
+  expect(menu).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.getByRole('region', { name: 'Dos perspectivas. Un mismo futuro.' })).toHaveFocus()
 })

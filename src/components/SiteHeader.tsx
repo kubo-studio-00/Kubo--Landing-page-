@@ -9,8 +9,8 @@ interface SectionItem {
 }
 
 const sections: SectionItem[] = [
-  { label: 'Beneficios' },
-  { label: 'Para familias' },
+  { label: 'Beneficios', href: '#beneficios' },
+  { label: 'Para familias', href: '#familias' },
   { label: 'Cómo funciona' },
   { label: 'Aprender' },
 ]
@@ -54,7 +54,12 @@ export function SiteHeader({ login, register }: AuthLinks) {
             {sections.map(({ label, href }) => (
               <li key={label}>
                 {href ? (
-                  <a href={href} onClick={() => setOpen(false)}>{label}</a>
+                  <a href={href} onClick={(event) => {
+                    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                      document.getElementById(href.slice(1))?.focus({ preventScroll: true })
+                      setOpen(false)
+                    }
+                  }}>{label}</a>
                 ) : (
                   <span className="pending-section">{label}<span className="sr-only"> (próximamente)</span></span>
                 )}

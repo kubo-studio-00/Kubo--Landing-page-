@@ -20,10 +20,9 @@ export function Hero({ register }: { register: string | null }) {
           ) : (
             <p className="hero-unavailable"><strong>Empezá ahora</strong><span>Registro aún no disponible</span></p>
           )}
-          <details className="hero-disclosure">
-            <summary>Conocé Kubo <span aria-hidden="true" /></summary>
-            <p>Kubo es un espacio para que estudiantes practiquen cómo administrar dinero simulado con el acompañamiento de sus familias y tutores.</p>
-          </details>
+          <ButtonLink className="hero-cta" variant="secondary" href="#beneficios">
+            Conocé Kubo <span aria-hidden="true">↓</span>
+          </ButtonLink>
         </div>
         <p className="hero-note">
           <span aria-hidden="true">i</span>
