@@ -21,11 +21,11 @@ export function EducationalAssistantDemo() {
         ))}
       </fieldset>
       <div id="assistant-conversation" className="assistant-conversation" role="status" aria-atomic="true">
-        <div className="assistant-message assistant-question">
+        <div key={topic.id + '-question'} className="assistant-message assistant-question">
           <p className="assistant-speaker">Pregunta</p>
           <p>{topic.question}</p>
         </div>
-        <div className="assistant-message assistant-answer">
+        <div key={topic.id + '-answer'} className="assistant-message assistant-answer">
           <p className="assistant-speaker">Respuesta de ejemplo</p>
           <p>{topic.answer}</p>
         </div>

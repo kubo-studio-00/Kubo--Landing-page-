@@ -11,7 +11,8 @@ export function EducationalExperience() {
           </SectionHeading>
           <div className="education-art" aria-hidden="true">
             <span className="education-orbit" />
-            <span className="education-bubble">?</span>
+            <span className="education-module education-module--back" />
+            <span className="education-module education-module--front"><i /><i /></span>
             <span className="education-spark" />
           </div>
         </div>

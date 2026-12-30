@@ -26,40 +26,55 @@
 
   .education-art {
     position: relative;
-    display: grid;
-    width: min(100%, 19rem);
-    min-height: 9rem;
+    width: min(100%, 20rem);
+    aspect-ratio: 2.25;
     margin-top: 1.75rem;
-    place-items: center;
   }
 
   .education-orbit {
     position: absolute;
-    inset: 11% 8%;
+    inset: 20% 4% 10%;
     border: 1px solid var(--marketing-lavender-line);
     border-radius: 50%;
-    transform: rotate(-16deg);
-  }
-
-  .education-bubble {
-    position: relative;
-    display: grid;
-    width: 6.5rem;
-    aspect-ratio: 1.28;
-    place-items: center;
-    border-radius: 1.3rem 1.3rem 1.3rem .25rem;
-    background: var(--marketing-lavender);
-    color: var(--marketing-violet);
-    font-family: var(--font-display);
-    font-size: 2.65rem;
-    font-weight: 800;
     transform: rotate(-12deg);
   }
 
+  .education-module {
+    position: absolute;
+    display: grid;
+    width: 46%;
+    aspect-ratio: 1.85;
+    border: 1px solid var(--marketing-lavender-line);
+    border-radius: .9rem;
+    transform: rotate(-14deg) skewX(-10deg);
+  }
+
+  .education-module--back {
+    inset: 34% auto auto 16%;
+    background: var(--marketing-violet-light);
+  }
+
+  .education-module--front {
+    inset: 14% auto auto 33%;
+    align-content: center;
+    gap: .35rem;
+    padding-inline: 11%;
+    background: var(--marketing-lavender);
+    box-shadow: .25rem .5rem 0 var(--marketing-violet);
+  }
+
+  .education-module i {
+    height: .23rem;
+    border-radius: 1rem;
+    background: var(--color-accent);
+  }
+
+  .education-module i + i { width: 67%; }
+
   .education-spark {
     position: absolute;
-    top: 21%;
-    right: 23%;
+    top: 12%;
+    right: 13%;
     width: 1.1rem;
     aspect-ratio: 1;
     border-radius: .3rem;
@@ -74,9 +89,13 @@
     border-radius: var(--radius-panel);
     background: var(--color-paper);
     color: var(--marketing-ink);
+    box-shadow: 0 1.25rem 2.5rem -.75rem color-mix(in srgb, var(--marketing-ink) 68%, transparent);
   }
 
-  .assistant-topics { margin-block: 0 1.15rem; }
+  .assistant-topics {
+    margin-block: 0 1.15rem;
+    background: var(--marketing-paper);
+  }
 
   .assistant-topics span {
     padding-inline: clamp(.45rem, 1.7vw, .85rem);
@@ -84,7 +103,7 @@
 
   .assistant-conversation {
     display: grid;
-    min-height: 15.5rem;
+    min-height: 11.5rem;
     align-content: start;
     gap: .75rem;
   }
@@ -101,9 +120,11 @@
     justify-self: end;
     border-bottom-right-radius: .2rem;
     background: var(--color-lime);
+    border: 1px solid color-mix(in srgb, var(--marketing-violet) 20%, transparent);
   }
 
   .assistant-answer {
+    border-inline-start: .2rem solid var(--color-accent);
     border-bottom-left-radius: .2rem;
     background: var(--color-soft);
   }
@@ -130,7 +151,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: end;
-    gap: .75rem;
+    gap: .9rem;
     margin-top: clamp(2rem, 5vw, 4rem);
   }
 
@@ -139,16 +160,20 @@
     padding: clamp(1.125rem, 2.65vw, 2rem);
     border-radius: var(--radius-panel) var(--radius-panel) .5rem .5rem;
     background: var(--product-surface);
+    border-block-start: .35rem solid var(--marketing-lavender-line);
+    box-shadow: var(--product-shadow);
   }
 
   .landing-step:nth-child(2) {
     min-height: 16rem;
     background: var(--marketing-lavender);
+    border-color: var(--color-accent);
   }
 
   .landing-step:nth-child(3) {
     min-height: 18rem;
     background: var(--color-lime);
+    border-color: var(--marketing-violet);
   }
 
   .step-number {
@@ -216,33 +241,26 @@
   .closing-note { margin-top: 1rem; }
 
   .closing-art {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: end;
-    width: min(100%, 27rem);
-    min-height: clamp(9rem, 23vw, 17rem);
+    display: block;
+    width: min(100%, 31rem);
     justify-self: center;
-    gap: clamp(.375rem, 1vw, .75rem);
-    transform: skewY(-8deg);
+    color: var(--marketing-lavender-line);
   }
 
-  .closing-art span {
-    height: 40%;
-    border-radius: .65rem .65rem .3rem .3rem;
-    background: var(--marketing-violet-light);
-    border-top: .5rem solid var(--marketing-lavender-line);
+  .sculpture-guide { opacity: .45; }
+  .sculpture-side { fill: var(--marketing-violet-light); }
+  .sculpture-front { fill: var(--marketing-lavender-line); }
+  .sculpture-top { fill: var(--marketing-lavender); }
+  .sculpture-top path:last-child { fill: var(--color-lime); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .assistant-message { animation: message-settle 220ms ease-out both; }
+    .closing-actions a { transition: background-color 160ms ease, border-color 160ms ease; }
   }
 
-  .closing-art span:nth-child(2) {
-    height: 65%;
-    background: var(--marketing-lavender);
-    border-color: var(--color-paper);
-  }
-
-  .closing-art span:nth-child(3) {
-    height: 90%;
-    background: var(--color-lime);
-    border-color: var(--color-paper);
+  @keyframes message-settle {
+    from { transform: translateY(3px); }
+    to { transform: translateY(0); }
   }
 
   .site-footer {
@@ -295,7 +313,7 @@
   }
 
   @media (max-width: 52rem) {
-    .education-art { min-height: 7rem; margin-top: 1.25rem; }
+    .education-art { width: min(100%, 16rem); margin-top: 1.25rem; }
     .closing-art { width: min(75%, 18rem); justify-self: start; }
   }
 

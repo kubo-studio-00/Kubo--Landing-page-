@@ -23,7 +23,10 @@ function StudentPreview() {
       <p className="family-preview-label">Movimientos de ejemplo</p>
       <dl className="preview-rows">
         {student.movements.map(({ label, amount }) => (
-          <div key={label}><dt>{label}</dt><dd>{amount > 0 ? '+' : ''}{formatCurrency(amount, 'ARS')}</dd></div>
+          <div key={label} className={amount > 0 ? 'movement-in' : 'movement-out'}>
+            <dt><span className="movement-icon" aria-hidden="true">{amount > 0 ? '↙' : '↗'}</span>{label}</dt>
+            <dd>{amount > 0 ? '+' : ''}{formatCurrency(amount, 'ARS')}</dd>
+          </div>
         ))}
       </dl>
     </>
@@ -71,9 +74,9 @@ export function FamilyProfileSwitcher() {
           <p>{description}</p>
           <ul>{highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
         </div>
-        <figure className="family-stage">
+        <figure className="family-stage" data-profile={profile}>
           <figcaption>Vista ilustrativa · {profile === 'student' ? 'Estudiante' : 'Tutor'}</figcaption>
-          <div className="family-preview">
+          <div className="family-preview" key={profile}>
             {profile === 'student' ? <StudentPreview /> : <GuardianPreview />}
           </div>
         </figure>
