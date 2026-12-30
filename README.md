@@ -41,7 +41,7 @@ Copiá `.env.example` a `.env.local` si necesitás configurar enlaces. `VITE_LOG
 
 Los colores y las fuentes provienen de la identidad del frontend de Kubo. La landing usa Manrope y DM Sans mediante Google Fonts, con fallback sans-serif.
 
-`src/styles/marketing.css` amplía los fundamentos con papel cálido y tinta profunda para el hero, violeta y lavanda para el área visual, y un ancho editorial máximo de 88 rem. El área visual usa geometría CSS provisional, pendiente de recibir el recurso conceptual original. Las evidencias de auditoría se guardan localmente bajo `evidence/`, fuera del build.
+`src/styles/marketing.css` concentra los estilos editoriales del hero y su ilustración multidivisa. El [manifiesto de diseño](docs/design/asset-manifest.md) documenta el origen, las variantes y las correcciones semánticas de ART-001. Las evidencias de auditoría se guardan localmente bajo `evidence/`, fuera del build.
 
 `src/config/exchangeRates.ts` fija las tasas ficticias en una referencia común en ARS y `src/domain/currency.ts` contiene la conversión pura. La entrada acepta coma o punto decimal, hasta dos decimales y un máximo de 1.000.000. El intercambio conserva el importe y cambia las monedas de origen y destino. Las visualizaciones de familia y control parental usan ejemplos de `src/config/productDemo.ts`. Las superficies de producto y sus estilos viven en `src/styles/product.css`.
 
