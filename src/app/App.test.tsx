@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { App } from './App'
+import FoundationPage from './FoundationPage'
 
 beforeEach(() => {
   vi.stubEnv('VITE_LOGIN_URL', '')
@@ -9,35 +10,92 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllEnvs())
 
-describe('Pantalla técnica', () => {
-  it('renderiza la marca, la vista provisional y la paleta', () => {
-    render(<App />)
-    expect(screen.getByText('kubo')).toHaveTextContent('kubo.')
-    expect(screen.getByRole('heading', { level: 1, name: 'Fundamentos de Kubo' })).toBeVisible()
-    expect(screen.getByText(/pantalla técnica provisional/i)).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Ver paleta' })).toHaveAttribute('href', '#palette')
-    expect(screen.getByRole('heading', { name: 'Paleta semántica' })).toHaveAttribute('id', 'palette')
+it('conserva el renderizado y los controles de la muestra interna', () => {
+  render(<FoundationPage />)
+  expect(screen.getByText('kubo')).toHaveTextContent('kubo.')
+  expect(screen.getByRole('heading', { level: 1, name: 'Fundamentos de Kubo' })).toBeVisible()
+  expect(screen.getByText(/pantalla técnica provisional/i)).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Ver paleta' })).toHaveAttribute('href', '#palette')
+  expect(screen.getByRole('heading', { name: 'Paleta semántica' })).toHaveAttribute('id', 'palette')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Probar botón' }))
-    expect(screen.getByRole('status')).toHaveTextContent('Activaciones de prueba: 1')
-  })
+  fireEvent.click(screen.getByRole('button', { name: 'Probar botón' }))
+  expect(screen.getByRole('status')).toHaveTextContent('Activaciones de prueba: 1')
+})
 
-  it('muestra ambos avisos sin enlaces ni botones de acceso cuando falta configuración', () => {
-    render(<App />)
-    const nav = within(screen.getByRole('navigation', { name: 'Acceso a Kubo' }))
-    expect(nav.getByText('Inicio de sesión aún no disponible')).toBeVisible()
-    expect(nav.getByText('Registro aún no disponible')).toBeVisible()
-    expect(nav.queryByRole('link')).not.toBeInTheDocument()
-    expect(nav.queryByRole('button')).not.toBeInTheDocument()
-  })
+it('muestra el hero en main con un solo H1, aclaración y salto al contenido', () => {
+  render(<App />)
+  const main = screen.getByRole('main')
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  expect(within(main).getByRole('heading', { name: 'El futuro empieza con vos.' })).toBeVisible()
+  expect(within(main).getByText('Una nueva forma de crecer')).toBeVisible()
+  expect(within(main).getByText('Billetera educativa con dinero simulado.')).toBeVisible()
+  expect(within(main).getByText('Visual provisional del hero')).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Ir al contenido' })).toHaveAttribute('href', '#contenido')
+  expect(main).toHaveAttribute('id', 'contenido')
+  expect(screen.queryByText('Fundamentos de Kubo')).not.toBeInTheDocument()
+})
 
-  it('publica cada enlace válido independientemente del otro', () => {
-    vi.stubEnv('VITE_LOGIN_URL', 'https://example.com/')
-    vi.stubEnv('VITE_REGISTER_URL', 'javascript:void(0)')
-    render(<App />)
-    const nav = within(screen.getByRole('navigation'))
-    expect(nav.getByRole('link', { name: 'Iniciar sesión' })).toHaveAttribute('href', 'https://example.com/')
-    expect(nav.getByText('Registro aún no disponible')).toBeVisible()
-    expect(nav.getAllByRole('link')).toHaveLength(1)
-  })
+it('presenta las secciones futuras y los accesos ausentes como texto', () => {
+  render(<App />)
+  const nav = within(screen.getByRole('navigation', { name: 'Navegación principal' }))
+  for (const label of ['Beneficios', 'Para familias', 'Cómo funciona', 'Aprender']) {
+    expect(nav.getByText(label)).toHaveTextContent('(próximamente)')
+  }
+  expect(nav.getAllByText('No disponible')).toHaveLength(2)
+  expect(nav.queryByRole('link')).not.toBeInTheDocument()
+  expect(nav.queryByRole('button')).not.toBeInTheDocument()
+  expect(screen.getByText('Registro aún no disponible')).toBeVisible()
+  expect(document.querySelectorAll('a[href]')).toHaveLength(1)
+})
+
+it('configura cada enlace independientemente y descarta destinos inválidos', () => {
+  vi.stubEnv('VITE_LOGIN_URL', 'https://example.com/')
+  vi.stubEnv('VITE_REGISTER_URL', 'javascript:void(0)')
+  render(<App />)
+  const nav = within(screen.getByRole('navigation'))
+  expect(nav.getByRole('link', { name: 'Iniciar sesión' })).toHaveAttribute('href', 'https://example.com/')
+  expect(nav.getAllByRole('link')).toHaveLength(1)
+  expect(screen.getByText('Registro aún no disponible')).toBeVisible()
+})
+
+it('comparte el destino configurado entre el hero y la navegación', () => {
+  vi.stubEnv('VITE_REGISTER_URL', 'https://example.org/')
+  render(<App />)
+  const actions = screen.getAllByRole('link', { name: 'Empezá ahora' })
+  expect(actions).toHaveLength(2)
+  for (const action of actions) expect(action).toHaveAttribute('href', 'https://example.org/')
+  expect(screen.queryByText('Registro aún no disponible')).not.toBeInTheDocument()
+})
+
+it('ofrece detalles de Kubo con un control nativo sin destino inventado', () => {
+  render(<App />)
+  const summary = screen.getByText('Conocé Kubo')
+  const details = summary.closest('details')
+  expect(details).not.toHaveAttribute('open')
+  fireEvent.click(summary)
+  expect(details).toHaveAttribute('open')
+  expect(within(screen.getByRole('main')).getByText(/acompañamiento de sus familias y tutores/)).toBeVisible()
+})
+
+it('abre y cierra el menú, y Escape devuelve el foco al activador', () => {
+  vi.stubEnv('VITE_LOGIN_URL', 'https://example.com/')
+  render(<App />)
+  const menu = screen.getByRole('button', { name: 'Menú' })
+  const nav = screen.getByRole('navigation')
+  expect(menu).toHaveAttribute('aria-controls', nav.id)
+  expect(menu).toHaveAttribute('aria-expanded', 'false')
+  fireEvent.click(menu)
+  expect(menu).toHaveAccessibleName('Cerrar menú')
+  expect(menu).toHaveAttribute('aria-expanded', 'true')
+  expect(nav).toHaveAttribute('data-open', 'true')
+
+  const login = within(nav).getByRole('link', { name: 'Iniciar sesión' })
+  login.focus()
+  fireEvent.keyDown(login, { key: 'Escape' })
+  expect(menu).toHaveFocus()
+  expect(menu).toHaveAttribute('aria-expanded', 'false')
+
+  fireEvent.click(menu)
+  fireEvent.click(menu)
+  expect(menu).toHaveAttribute('aria-expanded', 'false')
 })

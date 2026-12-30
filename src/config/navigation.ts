@@ -13,7 +13,12 @@ function parsePublicUrl(value?: string): string | null {
   }
 }
 
-export function resolveAuthLinks(env: { VITE_LOGIN_URL?: string; VITE_REGISTER_URL?: string }) {
+export interface AuthLinks {
+  login: string | null
+  register: string | null
+}
+
+export function resolveAuthLinks(env: { VITE_LOGIN_URL?: string; VITE_REGISTER_URL?: string }): AuthLinks {
   return {
     login: parsePublicUrl(env.VITE_LOGIN_URL),
     register: parsePublicUrl(env.VITE_REGISTER_URL),

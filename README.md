@@ -1,6 +1,6 @@
 # Kubo · Landing pública
 
-Aplicación independiente para la landing de Kubo, billetera educativa y simulada. KUBO-LP-001 expone una pantalla técnica provisional para revisar los fundamentos.
+Aplicación independiente para la landing de Kubo, billetera educativa y simulada. KUBO-LP-002 incorpora la navegación principal y el hero.
 
 ## Desarrollo
 
@@ -23,6 +23,8 @@ npm run preview
 
 `npm run test:watch` ejecuta las pruebas en modo interactivo. `npm run preview` sirve localmente la compilación de `dist/`.
 
+Para revisar la muestra interna del sistema de diseño, abrí `/?fundamentos` con el servidor de desarrollo. El build de producción muestra el hero también con ese parámetro.
+
 ## Enlaces de acceso
 
 Copiá `.env.example` a `.env.local` si necesitás configurar enlaces. `VITE_LOGIN_URL` y `VITE_REGISTER_URL` se resuelven por separado y requieren URLs HTTPS absolutas sin credenciales. Si falta una URL o su formato es inválido, la interfaz muestra un aviso en texto. Las variables `VITE_*` son públicas y se incorporan durante el build.
@@ -37,8 +39,10 @@ Copiá `.env.example` a `.env.local` si necesitás configurar enlaces. `VITE_LOG
 - `src/test/` contiene la configuración de pruebas. Las pruebas viven junto al código.
 - `public/kubo.svg` se comparte entre el BrandMark y el favicon.
 
-Los colores y las fuentes provienen de la identidad del frontend de Kubo. La muestra usa Manrope y DM Sans mediante Google Fonts, con fallback sans-serif.
+Los colores y las fuentes provienen de la identidad del frontend de Kubo. La landing usa Manrope y DM Sans mediante Google Fonts, con fallback sans-serif.
+
+`src/styles/marketing.css` amplía los fundamentos con papel cálido y tinta profunda para el hero, violeta y lavanda para el área visual, y un ancho editorial máximo de 88 rem. El área visual usa geometría CSS provisional, pendiente de recibir el recurso conceptual original. Las evidencias de auditoría se guardan localmente bajo `evidence/`, fuera del build.
 
 ## Vercel
 
-`vercel.json` declara Vite, instalación reproducible con `npm ci` y salida en `dist/`. Al configurar un proyecto en Vercel, seleccioná Node.js 24 y cargá las variables públicas de acceso cuando se confirmen los destinos de cada entorno. La pantalla provisional incluye `noindex`.
+`vercel.json` declara Vite, instalación reproducible con `npm ci` y salida en `dist/`. Al configurar un proyecto en Vercel, seleccioná Node.js 24 y cargá las variables públicas de acceso cuando se confirmen los destinos de cada entorno. Se conserva `noindex` durante la revisión previa al lanzamiento.
