@@ -4,7 +4,7 @@ import { currencies } from '../config/exchangeRates'
 
 export function ProductBenefits() {
   return (
-    <section id="beneficios" tabIndex={-1} className="product-section benefits-section" aria-labelledby="beneficios-title">
+    <section id="beneficios" tabIndex={-1} className="scene product-section benefits-section" aria-labelledby="beneficios-title">
       <div className="marketing-shell">
         <SectionHeading id="beneficios-title" eyebrow="Descubrí Kubo" title="Mucho más que una billetera.">
           Un espacio para aprender, tomar decisiones y crecer en familia.

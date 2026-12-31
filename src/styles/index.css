@@ -2,6 +2,7 @@
 @import './marketing.css';
 @import './product.css';
 @import './education.css';
+@import './scenes.css';
 
 @theme {
   --font-sans: 'DM Sans', sans-serif;

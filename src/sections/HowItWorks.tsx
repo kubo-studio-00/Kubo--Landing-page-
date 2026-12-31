@@ -8,7 +8,7 @@ const steps = [
 
 export function HowItWorks({ registrationAvailable }: { registrationAvailable: boolean }) {
   return (
-    <section id="como-funciona" tabIndex={-1} className="product-section steps-section" aria-labelledby="como-funciona-title">
+    <section id="como-funciona" tabIndex={-1} className="scene product-section steps-section" aria-labelledby="como-funciona-title">
       <div className="marketing-shell">
         <SectionHeading id="como-funciona-title" eyebrow="Tu futuro empieza acá" title="Empezar es más simple de lo que pensás." />
         <ol className="landing-steps" role="list">

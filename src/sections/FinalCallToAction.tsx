@@ -4,7 +4,7 @@ import { sectionLinks } from '../config/navigation'
 
 export function FinalCallToAction({ register }: { register: string | null }) {
   return (
-    <section className="product-section landing-close" aria-labelledby="landing-close-title">
+    <section className="scene product-section landing-close" aria-labelledby="landing-close-title">
       <div className="marketing-shell product-split">
         <div>
           <SectionHeading id="landing-close-title" title="Los grandes futuros empiezan con pequeños pasos.">

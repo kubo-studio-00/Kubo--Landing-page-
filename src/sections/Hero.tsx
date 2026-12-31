@@ -2,7 +2,7 @@ import { ButtonLink } from '../components/Button'
 
 export function Hero({ register }: { register: string | null }) {
   return (
-    <section className="hero-band" aria-labelledby="hero-title">
+    <section className="scene hero-band" aria-labelledby="hero-title">
       <div className="hero marketing-shell">
         <div className="hero-copy">
           <p className="hero-eyebrow">
@@ -36,7 +36,7 @@ export function Hero({ register }: { register: string | null }) {
             <img
               src="/assets/kubo/hero/art-001-768.webp"
               srcSet="/assets/kubo/hero/art-001-480.webp 480w, /assets/kubo/hero/art-001-768.webp 768w, /assets/kubo/hero/art-001-1254.webp 1254w"
-              sizes="(max-width: 36rem) 94vw, (max-width: 53.99rem) min(92vw, 36rem), (max-height: 46rem) min(44vw, 62svh), min(44vw, 40rem)"
+              sizes="(max-width: 53.99rem) min(100vw, 42rem), (max-height: 46rem) min(46vw, 70svh), min(51vw, 45rem)"
               width={1254}
               height={1254}
               {...{ fetchpriority: 'high' }}
@@ -48,7 +48,7 @@ export function Hero({ register }: { register: string | null }) {
             </div>
             <div className="hero-screen-family" aria-hidden="true">Acompañamiento en familia</div>
           </div>
-          <figcaption>Vista ilustrativa de la billetera</figcaption>
+          <figcaption className="sr-only">Vista ilustrativa de la billetera</figcaption>
         </figure>
       </div>
     </section>

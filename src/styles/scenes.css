@@ -1,0 +1,223 @@
+@layer components {
+  :root {
+    --scene-night: #1d0c38;
+    --scene-edge: #261244;
+    --scene-light-line: #d5bfff;
+  }
+
+  .scene {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background-color: var(--scene-surface, var(--marketing-paper));
+    background-image: var(--scene-light, none);
+  }
+
+  .site-header {
+    border-color: #ffffff24;
+    background: var(--scene-night);
+    color: var(--color-paper);
+  }
+
+  .brand-dot { color: var(--color-accent); }
+
+  .site-header .brand-dot,
+  .site-header .section-links a:hover,
+  .site-header .login-link:hover {
+    color: var(--color-lime);
+  }
+
+  .site-header .pending-access span { color: var(--marketing-lavender); }
+
+  .site-header :focus-visible { outline-color: var(--color-lime); }
+
+  .site-header .menu-toggle {
+    color: var(--color-paper);
+    border-color: var(--marketing-lavender-line);
+  }
+
+  .site-header .menu-toggle:hover,
+  .site-header .menu-toggle[aria-expanded='true'] {
+    background: var(--marketing-violet-light);
+  }
+
+  .site-header .access-links .button {
+    color: var(--marketing-ink);
+    background: var(--color-lime);
+  }
+
+  .site-header .access-links .button:hover { background: var(--color-paper); }
+
+  .hero-band {
+    --scene-surface: var(--scene-night);
+    --scene-light:
+      radial-gradient(ellipse at 77% 83%, #532192 0%, transparent 56%),
+      radial-gradient(ellipse at 99% 36%, #3f1d74 0%, transparent 57%);
+  }
+
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); }
+  .hero-copy { position: relative; z-index: 1; }
+
+  .hero-art {
+    width: calc(100% + clamp(1rem, 5vw, 5rem));
+    max-width: 45rem;
+    pointer-events: none;
+  }
+
+  .hero-illustration {
+    /* Mask the square stage as a unit, including the screen corrections. */
+    mask-image:
+      linear-gradient(to right, transparent, #000 7%, #000 94%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 91%, transparent);
+    mask-composite: intersect;
+  }
+
+  .benefits-section {
+    --scene-surface: #faf6f3;
+    --scene-light: radial-gradient(ellipse at 95% 17%, #e8d7f9, transparent 64%);
+  }
+
+  .feature-card--wallet {
+    background: radial-gradient(ellipse at 95% 100%, #6535a1, transparent 72%), var(--marketing-violet);
+  }
+
+  .feature-card--wallet .feature-art { align-self: end; }
+  .feature-card--wallet .benefit-coins { background: #301a5066; }
+
+  .exchange-section {
+    --scene-surface: #24143d;
+    --scene-light:
+      radial-gradient(ellipse at 12% 94%, #55308d, transparent 56%),
+      radial-gradient(ellipse at 94% 0%, #412263, transparent 53%);
+  }
+
+  .exchange-section:focus-visible { outline-color: var(--color-lime); }
+
+  .currency-scene-art {
+    display: flex;
+    align-items: center;
+    gap: clamp(.4rem, 2.2vw, 1.3rem);
+    margin-top: 1.6rem;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--marketing-ink);
+    pointer-events: none;
+  }
+
+  .currency-scene-art span {
+    display: grid;
+    place-items: center;
+    width: clamp(3.4rem, 7.6vw, 6.5rem);
+    aspect-ratio: 1;
+    border: .23rem double #fff9;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff, var(--marketing-lavender-line));
+    box-shadow: .15rem .4rem 0 #8962b3;
+    transform: rotate(-12deg);
+    font: 800 clamp(1.1rem, 3vw, 2.1rem) / 1 var(--font-display);
+  }
+
+  .currency-scene-art span:nth-child(2) {
+    background: linear-gradient(145deg, #f2ffd0, #a4df6b);
+    box-shadow: .15rem .4rem 0 #567d39;
+    transform: translateY(-.6rem) rotate(8deg);
+  }
+
+  .currency-scene-art span:last-child {
+    background: linear-gradient(145deg, #f3e8ff, #bb9bf0);
+    transform: translateY(.45rem) rotate(9deg);
+  }
+
+  .family-section {
+    --scene-surface: #fbf7f4;
+    --scene-light: radial-gradient(ellipse at 87% 50%, #e5d3f9, transparent 68%);
+  }
+
+  .family-perspective {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    padding: clamp(1rem, 2.7vw, 2.5rem);
+    border-color: #ded0e9;
+    background: #fbf8ffb8;
+  }
+
+  .family-stage {
+    background: linear-gradient(135deg, #e9dcfa, #faf4ff);
+  }
+
+  .family-stage[data-profile='guardian'] {
+    background: linear-gradient(135deg, #dcefd9, #f6fff0);
+  }
+
+  .parental-section {
+    --scene-surface: #eadef6;
+    --scene-light: radial-gradient(ellipse at 87% 42%, #f7efff, transparent 68%);
+  }
+
+  .parental-preview { box-shadow: 0 1.25rem 2.5rem -.75rem #573b813f; }
+
+  .education-section {
+    --scene-surface: #281748;
+    --scene-light:
+      radial-gradient(ellipse at 14% 70%, #51317d, transparent 54%),
+      radial-gradient(ellipse at 96% 25%, #452369, transparent 58%);
+  }
+
+  .education-art { width: min(100%, 24rem); }
+  .education-module--front { padding-inline: 9%; }
+
+  .education-visor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17%;
+    width: 100%;
+    aspect-ratio: 2.4;
+    border-radius: .65rem;
+    background: var(--scene-night);
+  }
+
+  .education-visor i {
+    width: 17%;
+    height: .35rem;
+    border-radius: 1rem;
+    background: var(--color-lime);
+  }
+
+  .education-visor i + i { width: 17%; }
+  .assistant-note { margin-top: 1rem; }
+
+  .steps-section {
+    --scene-surface: #faf5fb;
+    --scene-light: radial-gradient(ellipse at 97% 86%, #e6d6f6, transparent 68%);
+  }
+
+  .landing-step { border-block-end: .3rem solid #d7c3ea; }
+  .landing-step:nth-child(2) { border-block-end-color: #b294d6; }
+  .landing-step:nth-child(3) { border-block-end-color: #98bb6e; }
+
+  .landing-close {
+    --scene-surface: var(--scene-night);
+    --scene-light: radial-gradient(ellipse at 79% 65%, #523080, transparent 64%);
+  }
+
+  .closing-art {
+    width: min(115%, 46rem);
+    pointer-events: none;
+  }
+
+  @media (min-width: 54rem) and (max-height: 46rem) {
+    .hero-art { width: min(100%, 70svh); }
+  }
+
+  @media (max-width: 53.99rem) {
+    .hero, .family-perspective { grid-template-columns: minmax(0, 1fr); }
+    .hero { gap: 1rem; }
+
+    .hero-art {
+      width: calc(100% + clamp(2.25rem, 8vw, 4rem));
+      max-width: 42rem;
+    }
+
+    .closing-art { width: min(100%, 36rem); }
+  }
+}

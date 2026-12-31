@@ -142,22 +142,17 @@
   .menu-toggle[aria-expanded='true'] .menu-icon::after { transform: rotate(-45deg); }
 
   .hero-band {
-    background:
-      radial-gradient(ellipse at 78% 45%, var(--marketing-violet) 0%, transparent 64%),
-      var(--marketing-ink);
     color: var(--color-paper);
   }
 
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
     gap: clamp(1.75rem, 4.5vw, 4.75rem);
     padding-block: clamp(2.75rem, 6vw, 5.5rem);
   }
 
-  .hero-copy,
-  .hero-art {
+  .hero-copy {
     animation: hero-arrive 480ms ease-out both;
   }
 
@@ -269,11 +264,8 @@
   }
 
   .hero-art {
-    width: 100%;
-    max-width: 40rem;
     justify-self: center;
     margin: 0;
-    animation-delay: 70ms;
   }
 
   .hero-illustration {
@@ -282,8 +274,6 @@
     isolation: isolate;
     overflow: hidden;
     aspect-ratio: 1;
-    border-radius: clamp(.9rem, 2.1vw, 1.75rem);
-    background: #210a4a;
   }
 
   .hero-illustration img {
@@ -345,13 +335,6 @@
     transform: skewX(-6deg) rotate(1.4deg);
   }
 
-  .hero-art figcaption {
-    margin-block-start: .5rem;
-    color: var(--marketing-lavender);
-    font-size: .75rem;
-    text-align: center;
-  }
-
   @keyframes hero-arrive {
     from { opacity: .9; transform: translateY(.5rem); }
     to { opacity: 1; transform: translateY(0); }
@@ -389,7 +372,6 @@
 
   @media (min-width: 54rem) and (max-height: 46rem) {
     .hero {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
       gap: clamp(2rem, 4vw, 4.25rem);
       padding-block: clamp(1.5rem, 5dvh, 2.5rem);
     }
@@ -406,25 +388,14 @@
     .hero-actions { margin-top: 1.2rem; }
     .hero-note { margin-top: .8rem; }
 
-    .hero-art {
-      width: min(100%, 62svh);
-    }
   }
 
   @media (max-width: 53.99rem) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
-    }
-
     .hero-title {
       max-width: 11ch;
       font-size: clamp(3.1rem, 9.6vw, 5.75rem);
     }
 
-    .hero-art {
-      max-width: 36rem;
-    }
   }
 
   @media (max-width: 28rem) {
@@ -436,8 +407,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-copy,
-    .hero-art { animation: none; }
+    .hero-copy { animation: none; }
 
     .hero-cta,
     .section-links a,
